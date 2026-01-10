@@ -1,9 +1,9 @@
 # 1. Implementation (TDD: Red/Green/Refactor)
 
 ## 1.1 Bootstrap & DB Schema
-- [ ] 1.1.1 RED: Write failing test for DB migration (assert table creation)
+- [x] 1.1.1 RED: Write failing test for DB migration (assert table creation)
 - [ ] 1.1.2 GREEN: Implement SQLite schema migration (create employees table with correct types)
-- [ ] 1.1.3 REFACTOR: Create test helper to initialize in-memory/temp DB for test isolation
+- [x] 1.1.3 REFACTOR: Create test helper to initialize in-memory/temp DB for test isolation
 
 ## 1.2 Cross-Cutting: JSend & Error Handling
 - [ ] 1.2.1 RED: Write failing tests for JSend envelope helpers (success, fail, error)
