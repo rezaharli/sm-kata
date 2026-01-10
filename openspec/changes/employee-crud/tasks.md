@@ -2,7 +2,7 @@
 
 ## 1.1 Bootstrap & DB Schema
 - [x] 1.1.1 RED: Write failing test for DB migration (assert table creation)
-- [ ] 1.1.2 GREEN: Implement SQLite schema migration (create employees table with correct types)
+- [x] 1.1.2 GREEN: Implement SQLite schema migration (create employees table with correct types)
 - [x] 1.1.3 REFACTOR: Create test helper to initialize in-memory/temp DB for test isolation
 
 ## 1.2 Cross-Cutting: JSend & Error Handling
