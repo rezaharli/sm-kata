@@ -13,9 +13,9 @@
 - [x] 1.2.5 REFACTOR: add helper ParsePositiveIntParam()
 
 ## 1.3 Create (POST /employees)
-- [ ] 1.3.1 RED: Write failing test for valid POST (Happy Path) -> 201 JSend success
+- [x] 1.3.1 RED: Write failing test for valid POST (Happy Path) -> 201 JSend success
 - [ ] 1.3.2 GREEN: Implement command handler + command repo Create (Minimal pass)
-- [ ] 1.3.3 RED: Write failing tests for validation (missing fields, salary <= 0, wrong types)
+- [x] 1.3.3 RED: Write failing tests for validation (missing fields, salary <= 0, wrong types)
 - [ ] 1.3.4 GREEN: Implement strict payload validation and 400 JSend fail response
 - [ ] 1.3.5 REFACTOR: Extract validation logic to shared domain helper
 

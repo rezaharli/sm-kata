@@ -2,7 +2,10 @@ module incubyte-sm-kata-rezaharli
 
 go 1.21
 
-require modernc.org/sqlite v1.27.0
+require (
+	github.com/go-chi/chi/v5 v5.2.3
+	modernc.org/sqlite v1.27.0
+)
 
 require (
 	github.com/dustin/go-humanize v1.0.1 // indirect
