@@ -26,7 +26,7 @@
 - [x] 1.4.4 GREEN: Implement Not Found handling
 - [x] 1.4.5 RED: Write failing tests for invalid ID (non-int, id <= 0) -> 400 JSend fail
 - [x] 1.4.6 GREEN: Implement Path Parameter validation
-- [ ] 1.4.7 REFACTOR: Clean up handler and error mapping
+- [x] 1.4.7 REFACTOR: Clean up handler and error mapping
 
 ## 1.5 List (GET /employees)
 - [ ] 1.5.1 RED: Write failing test for list employees (Happy Path) -> 200 JSend success

@@ -5,7 +5,6 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"incubyte-sm-kata-rezaharli/internal/application/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi"
 )
 
@@ -66,5 +65,3 @@ func (h *GetHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	_ = httpapi.WriteSuccess(w, http.StatusOK, response)
 }
-
-var _ = employee.GetHandler{}
