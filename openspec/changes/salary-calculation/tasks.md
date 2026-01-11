@@ -14,7 +14,7 @@
 - [x] 1.2.2 GREEN: Validate ID path param
 
 ## 1.3 Command Handler Skeleton & Routing
-- [ ] 1.3.1 RED: Write failing integration test for POST /employees/{id}/salary/calculate (404 Not Found for missing route)
+- [x] 1.3.1 RED: Write failing integration test for POST /employees/{id}/salary/calculate (404 Not Found for missing route)
 - [ ] 1.3.2 GREEN: Register empty command handler and route
 
 ## 1.4 Integration: Employee Lookup
