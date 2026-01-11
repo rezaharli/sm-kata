@@ -48,7 +48,11 @@ func (h *CalculateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	deduction := h.calculator.TDSAmountMinor(emp.Country, emp.Salary)
 	net := emp.Salary - deduction
 
-	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{
+	_ = httpapi.WriteSuccess(w, http.StatusOK, buildSalaryResponse(emp, deduction, net))
+}
+
+func buildSalaryResponse(emp EmployeeInfo, deduction int, net int) map[string]interface{} {
+	return map[string]interface{}{
 		"employee_id":  emp.ID,
 		"country":      emp.Country,
 		"gross_salary": float64(emp.Salary) / 100,
@@ -57,7 +61,7 @@ func (h *CalculateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			"tds_amount": float64(deduction) / 100,
 		},
 		"net_salary": float64(net) / 100,
-	})
+	}
 }
 
 func tdsRateForCountry(country string) int {
