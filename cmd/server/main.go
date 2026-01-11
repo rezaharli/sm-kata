@@ -11,28 +11,10 @@ import (
 
 	"incubyte-sm-kata-rezaharli/internal/config"
 	"incubyte-sm-kata-rezaharli/internal/infrastructure/db"
+	infraEmployee "incubyte-sm-kata-rezaharli/internal/infrastructure/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 )
-
-type createRepo struct {
-	db *sql.DB
-}
-
-func (r *createRepo) Create(emp employee.CreateEmployee) (int, error) {
-	res, err := r.db.Exec(
-		`INSERT INTO employees (full_name, job_title, country, salary) VALUES (?, ?, ?, ?)`,
-		emp.FullName, emp.JobTitle, emp.Country, emp.Salary,
-	)
-	if err != nil {
-		return 0, err
-	}
-	id, err := res.LastInsertId()
-	if err != nil {
-		return 0, err
-	}
-	return int(id), nil
-}
 
 func main() {
 	if err := config.LoadEnv(".env"); err != nil && !os.IsNotExist(err) {
@@ -59,11 +41,13 @@ func main() {
 		log.Fatalf("migrate: %v", err)
 	}
 
-	createHandler := employee.NewCreateHandler(&createRepo{db: dbConn})
+	createHandler := employee.NewCreateHandler(&infraEmployee.CreateRepo{DB: dbConn})
+	getHandler := employee.NewGetHandler(&infraEmployee.GetRepo{DB: dbConn})
 	routes := []string{
 		"POST /v1/employees",
+		"GET /v1/employees/{id}",
 	}
-	mux := router.New(createHandler)
+	mux := router.New(createHandler, getHandler)
 
 	for _, route := range routes {
 		log.Println(route)
