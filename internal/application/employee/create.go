@@ -20,5 +20,5 @@ func NewCreateHandler(store CreateCommandStore) *CreateHandler {
 }
 
 func (h *CreateHandler) Handle(cmd CreateEmployeeCommand) (int, error) {
-	return 0, nil
+	return h.store.Create(cmd)
 }

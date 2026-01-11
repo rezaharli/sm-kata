@@ -1,6 +1,9 @@
 package employee
 
-import "errors"
+import (
+	"errors"
+	"strings"
+)
 
 var ErrInvalidEmployee = errors.New("invalid employee")
 
@@ -13,5 +16,17 @@ type Employee struct {
 }
 
 func NewEmployee(fullName, jobTitle, country string, salary int) (Employee, error) {
-	return Employee{}, nil
+	fullName = strings.TrimSpace(fullName)
+	jobTitle = strings.TrimSpace(jobTitle)
+	country = strings.TrimSpace(country)
+	if fullName == "" || jobTitle == "" || country == "" || salary <= 0 {
+		return Employee{}, ErrInvalidEmployee
+	}
+
+	return Employee{
+		FullName: fullName,
+		JobTitle: jobTitle,
+		Country:  country,
+		Salary:   salary,
+	}, nil
 }
