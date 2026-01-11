@@ -24,7 +24,7 @@
 
 
 ## 1.5 Full Calculation Response
-- [ ] 1.5.1 RED: Write failing test for full success response structure (JSend data fields)
+- [x] 1.5.1 RED: Write failing test for full success response structure (JSend data fields)
 - [ ] 1.5.2 GREEN: Construct and return full JSend response with deduction details
 - [ ] 1.5.3 REFACTOR: Clean up command handler, move logic to domain service as needed
 
