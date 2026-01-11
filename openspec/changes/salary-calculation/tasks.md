@@ -29,8 +29,8 @@
 - [x] 1.5.3 REFACTOR: Clean up command handler, move logic to domain service as needed
 
 ## 1.6 Verification
-- [ ] 1.6.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
-- [ ] 1.6.2 REFACTOR: Split command/query repositories only if it reduces duplication.
-- [ ] 1.6.3 REFACTOR: Reuse ParsePositiveIntParam helper from employee-crud.
-- [ ] 1.6.4 REFACTOR: Reuse JSend fail/success writers.
-- [ ] 1.6.5 VERIFY: Run full test suite covering all scenarios in spec.md
+- [x] 1.6.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
+- [x] 1.6.2 REFACTOR: Split command/query repositories only if it reduces duplication.
+- [x] 1.6.3 REFACTOR: Reuse ParsePositiveIntParam helper from employee-crud.
+- [x] 1.6.4 REFACTOR: Reuse JSend fail/success writers.
+- [x] 1.6.5 VERIFY: Run full test suite covering all scenarios in spec.md
