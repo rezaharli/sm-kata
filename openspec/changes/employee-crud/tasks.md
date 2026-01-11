@@ -44,10 +44,10 @@
 
 ## 1.7 Delete (DELETE /employees/{id})
 - [x] 1.7.1 RED: Write failing test for delete (Happy Path) -> 200 JSend success (null data)
-- [ ] 1.7.2 GREEN: Implement command handler + command repo Delete
+- [x] 1.7.2 GREEN: Implement command handler + command repo Delete
 - [x] 1.7.3 RED: Write failing test for non-existent ID -> 404 JSend fail
-- [ ] 1.7.4 GREEN: Handle Not Found on Delete
-- [ ] 1.7.5 REFACTOR: Ensure clean separation of concerns in handler
+- [x] 1.7.4 GREEN: Handle Not Found on Delete
+- [x] 1.7.5 REFACTOR: Ensure clean separation of concerns in handler
 
 ## 1.8 Verification
 - [ ] 1.8.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
