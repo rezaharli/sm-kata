@@ -20,11 +20,11 @@
 - [x] 1.3.5 REFACTOR: Extract validation logic to shared domain helper
 
 ## 1.4 Read by ID (GET /employees/{id})
-- [ ] 1.4.1 RED: Write failing test for existing ID (Happy Path) -> 200 JSend success
+- [x] 1.4.1 RED: Write failing test for existing ID (Happy Path) -> 200 JSend success
 - [ ] 1.4.2 GREEN: Implement query handler + query repo GetByID
-- [ ] 1.4.3 RED: Write failing test for non-existent ID -> 404 JSend fail
+- [x] 1.4.3 RED: Write failing test for non-existent ID -> 404 JSend fail
 - [ ] 1.4.4 GREEN: Implement Not Found handling
-- [ ] 1.4.5 RED: Write failing tests for invalid ID (non-int, id <= 0) -> 400 JSend fail
+- [x] 1.4.5 RED: Write failing tests for invalid ID (non-int, id <= 0) -> 400 JSend fail
 - [ ] 1.4.6 GREEN: Implement Path Parameter validation
 - [ ] 1.4.7 REFACTOR: Clean up handler and error mapping
 
