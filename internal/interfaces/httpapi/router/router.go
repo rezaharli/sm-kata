@@ -18,7 +18,11 @@ type EmployeeListHandler interface {
 	ServeHTTP(w http.ResponseWriter, r *http.Request)
 }
 
-func New(employeeCreate EmployeeCreateHandler, employeeGet EmployeeGetHandler, employeeList EmployeeListHandler) http.Handler {
+type EmployeeUpdateHandler interface {
+	ServeHTTP(w http.ResponseWriter, r *http.Request)
+}
+
+func New(employeeCreate EmployeeCreateHandler, employeeGet EmployeeGetHandler, employeeList EmployeeListHandler, employeeUpdate EmployeeUpdateHandler) http.Handler {
 	r := chi.NewRouter()
 	if employeeCreate != nil {
 		r.Post("/v1/employees", employeeCreate.ServeHTTP)
@@ -28,6 +32,9 @@ func New(employeeCreate EmployeeCreateHandler, employeeGet EmployeeGetHandler, e
 	}
 	if employeeList != nil {
 		r.Get("/v1/employees", employeeList.ServeHTTP)
+	}
+	if employeeUpdate != nil {
+		r.Put("/v1/employees/{id}", employeeUpdate.ServeHTTP)
 	}
 
 	return r

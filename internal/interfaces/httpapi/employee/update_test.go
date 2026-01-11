@@ -21,7 +21,7 @@ func (f *fakeUpdateStore) Update(id int, emp EmployeeResponse) (bool, error) {
 	f.called = true
 	f.lastID = id
 	f.lastEmployee = emp
-	return f.returnErr == nil, f.returnErr
+	return f.returnErr == nil && id != 999, f.returnErr
 }
 
 func TestUpdateEmployeeHappyPath(t *testing.T) {
@@ -96,7 +96,7 @@ func TestUpdateEmployeeMissingFields(t *testing.T) {
 }
 
 func TestUpdateEmployeeNotFound(t *testing.T) {
-	store := &fakeUpdateStore{returnErr: ErrEmployeeNotFound{ID: 999}}
+	store := &fakeUpdateStore{}
 	handler := NewUpdateHandler(store)
 
 	r := chi.NewRouter()

@@ -35,12 +35,12 @@
 
 ## 1.6 Update (PUT /employees/{id})
 - [x] 1.6.1 RED: Write failing test for valid update (Happy Path) -> 200 JSend success
-- [ ] 1.6.2 GREEN: Implement command handler + command repo Update
+- [x] 1.6.2 GREEN: Implement command handler + command repo Update
 - [x] 1.6.3 RED: Write failing tests for missing fields (strict full replace) -> 400 JSend fail
-- [ ] 1.6.4 GREEN: Implement Strict Validation (require all fields)
+- [x] 1.6.4 GREEN: Implement Strict Validation (require all fields)
 - [x] 1.6.5 RED: Write failing test for non-existent ID -> 404 JSend fail
-- [ ] 1.6.6 GREEN: Handle Not Found on Update
-- [ ] 1.6.7 REFACTOR: Reuse validation logic from Create
+- [x] 1.6.6 GREEN: Handle Not Found on Update
+- [x] 1.6.7 REFACTOR: Reuse validation logic from Create
 
 ## 1.7 Delete (DELETE /employees/{id})
 - [ ] 1.7.1 RED: Write failing test for delete (Happy Path) -> 200 JSend success (null data)
