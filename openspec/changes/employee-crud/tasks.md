@@ -31,7 +31,7 @@
 ## 1.5 List (GET /employees)
 - [x] 1.5.1 RED: Write failing test for list employees (Happy Path) -> 200 JSend success
 - [x] 1.5.2 GREEN: Implement query handler + query repo List
-- [ ] 1.5.3 REFACTOR: Ensure consistent JSend array envelope
+- [x] 1.5.3 REFACTOR: Ensure consistent JSend array envelope
 
 ## 1.6 Update (PUT /employees/{id})
 - [ ] 1.6.1 RED: Write failing test for valid update (Happy Path) -> 200 JSend success

@@ -25,6 +25,12 @@ func (h *ListHandler) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
 		return
 	}
 
+	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{
+		"employees": toEmployeePayloads(emps),
+	})
+}
+
+func toEmployeePayloads(emps []EmployeeResponse) []map[string]interface{} {
 	items := make([]map[string]interface{}, 0, len(emps))
 	for _, emp := range emps {
 		items = append(items, map[string]interface{}{
@@ -35,10 +41,5 @@ func (h *ListHandler) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
 			"salary":    float64(emp.Salary) / 100,
 		})
 	}
-
-	response := map[string]interface{}{
-		"employees": items,
-	}
-
-	_ = httpapi.WriteSuccess(w, http.StatusOK, response)
+	return items
 }
