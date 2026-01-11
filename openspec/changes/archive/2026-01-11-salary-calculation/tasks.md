@@ -1,0 +1,36 @@
+# 1. Implementation (TDD: Red/Green/Refactor)
+
+## 1.1 Domain Logic: Tax Calculator
+- [x] 1.1.1 RED: Write failing unit tests for Tax Calculator (India rule) -> 10% deduction
+- [x] 1.1.2 GREEN: Implement Tax Calculator for India
+- [x] 1.1.4 GREEN: Implement Tax Calculator for United States
+- [x] 1.1.6 GREEN: Implement Tax Calculator for default case
+- [x] 1.1.8 GREEN: Implement integer math (no floats)
+- [x] 1.1.9 REFACTOR: Ensure integer arithmetic and clean interface
+
+
+## 1.2 Validation & Request Parsing
+- [x] 1.2.1 RED: Write failing test for invalid ID path param -> 400 validation_error
+- [x] 1.2.2 GREEN: Validate ID path param
+
+## 1.3 Command Handler Skeleton & Routing
+- [x] 1.3.1 RED: Write failing integration test for POST /employees/{id}/salary/calculate (404 Not Found for missing route)
+- [x] 1.3.2 GREEN: Register empty command handler and route
+
+## 1.4 Integration: Employee Lookup
+- [x] 1.4.1 RED: Write failing test for non-existent employee ID -> 404 JSend fail
+- [x] 1.4.2 GREEN: Integrate query repo to fetch employee (check existence and salary)
+- [x] 1.4.4 GREEN: Wire up Repo result to Calculator logic
+
+
+## 1.5 Full Calculation Response
+- [x] 1.5.1 RED: Write failing test for full success response structure (JSend data fields)
+- [x] 1.5.2 GREEN: Construct and return full JSend response with deduction details
+- [x] 1.5.3 REFACTOR: Clean up command handler, move logic to domain service as needed
+
+## 1.6 Verification
+- [x] 1.6.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
+- [x] 1.6.2 REFACTOR: Split command/query repositories only if it reduces duplication.
+- [x] 1.6.3 REFACTOR: Reuse ParsePositiveIntParam helper from employee-crud.
+- [x] 1.6.4 REFACTOR: Reuse JSend fail/success writers.
+- [x] 1.6.5 VERIFY: Run full test suite covering all scenarios in spec.md
