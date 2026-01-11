@@ -10,7 +10,7 @@
 
 
 ## 1.2 Validation & Request Parsing
-- [ ] 1.2.1 RED: Write failing test for invalid ID path param -> 400 validation_error
+- [x] 1.2.1 RED: Write failing test for invalid ID path param -> 400 validation_error
 - [ ] 1.2.2 GREEN: Validate ID path param
 
 ## 1.3 Command Handler Skeleton & Routing
