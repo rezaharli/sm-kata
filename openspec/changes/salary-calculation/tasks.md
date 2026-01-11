@@ -1,13 +1,13 @@
 # 1. Implementation (TDD: Red/Green/Refactor)
 
 ## 1.1 Domain Logic: Tax Calculator
-- [ ] 1.1.1 RED: Write failing unit tests for Tax Calculator (India rule) -> 10% deduction
+- [x] 1.1.1 RED: Write failing unit tests for Tax Calculator (India rule) -> 10% deduction
 - [ ] 1.1.2 GREEN: Implement Tax Calculator for India
-- [ ] 1.1.3 RED: Write failing unit tests for Tax Calculator (United States rule) -> 12% deduction
+- [x] 1.1.3 RED: Write failing unit tests for Tax Calculator (United States rule) -> 12% deduction
 - [ ] 1.1.4 GREEN: Implement Tax Calculator for United States
-- [ ] 1.1.5 RED: Write failing unit tests for Tax Calculator (Other countries) -> 0% deduction
+- [x] 1.1.5 RED: Write failing unit tests for Tax Calculator (Other countries) -> 0% deduction
 - [ ] 1.1.6 GREEN: Implement Tax Calculator for default case
-- [ ] 1.1.7 RED: Write failing unit test for integer math precision (minor units stay exact)
+- [x] 1.1.7 RED: Write failing unit test for integer math precision (minor units stay exact)
 - [ ] 1.1.8 GREEN: Implement integer math (no floats)
 - [ ] 1.1.9 REFACTOR: Ensure integer arithmetic and clean interface
 
