@@ -43,9 +43,9 @@
 - [x] 1.6.7 REFACTOR: Reuse validation logic from Create
 
 ## 1.7 Delete (DELETE /employees/{id})
-- [ ] 1.7.1 RED: Write failing test for delete (Happy Path) -> 200 JSend success (null data)
+- [x] 1.7.1 RED: Write failing test for delete (Happy Path) -> 200 JSend success (null data)
 - [ ] 1.7.2 GREEN: Implement command handler + command repo Delete
-- [ ] 1.7.3 RED: Write failing test for non-existent ID -> 404 JSend fail
+- [x] 1.7.3 RED: Write failing test for non-existent ID -> 404 JSend fail
 - [ ] 1.7.4 GREEN: Handle Not Found on Delete
 - [ ] 1.7.5 REFACTOR: Ensure clean separation of concerns in handler
 
