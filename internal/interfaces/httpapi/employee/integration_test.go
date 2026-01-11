@@ -35,7 +35,7 @@ func TestCreateEmployeePersistsToDB(t *testing.T) {
 	dbConn := db.NewTestDB(t)
 	defer dbConn.Close()
 
-	mux := router.New(NewCreateHandler(&createRepo{db: dbConn}), nil)
+	mux := router.New(NewCreateHandler(&createRepo{db: dbConn}), nil, nil)
 
 	payload := map[string]interface{}{
 		"full_name": "Reza Harli",

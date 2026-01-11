@@ -1,6 +1,10 @@
 package employee
 
-import "net/http"
+import (
+	"net/http"
+
+	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi"
+)
 
 type ListStore interface {
 	List() ([]EmployeeResponse, error)
@@ -14,5 +18,27 @@ func NewListHandler(store ListStore) *ListHandler {
 	return &ListHandler{store: store}
 }
 
-func (h *ListHandler) ServeHTTP(_ http.ResponseWriter, _ *http.Request) {
+func (h *ListHandler) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
+	emps, err := h.store.List()
+	if err != nil {
+		_ = httpapi.WriteError(w, http.StatusInternalServerError, "internal_error", "an internal server error occurred")
+		return
+	}
+
+	items := make([]map[string]interface{}, 0, len(emps))
+	for _, emp := range emps {
+		items = append(items, map[string]interface{}{
+			"id":        emp.ID,
+			"full_name": emp.FullName,
+			"job_title": emp.JobTitle,
+			"country":   emp.Country,
+			"salary":    float64(emp.Salary) / 100,
+		})
+	}
+
+	response := map[string]interface{}{
+		"employees": items,
+	}
+
+	_ = httpapi.WriteSuccess(w, http.StatusOK, response)
 }

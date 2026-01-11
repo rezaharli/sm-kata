@@ -43,11 +43,13 @@ func main() {
 
 	createHandler := employee.NewCreateHandler(&infraEmployee.CreateRepo{DB: dbConn})
 	getHandler := employee.NewGetHandler(&infraEmployee.GetRepo{DB: dbConn})
+	listHandler := employee.NewListHandler(&infraEmployee.ListRepo{DB: dbConn})
 	routes := []string{
 		"POST /v1/employees",
 		"GET /v1/employees/{id}",
+		"GET /v1/employees",
 	}
-	mux := router.New(createHandler, getHandler)
+	mux := router.New(createHandler, getHandler, listHandler)
 
 	for _, route := range routes {
 		log.Println(route)
