@@ -15,7 +15,7 @@
 
 ## 1.3 Command Handler Skeleton & Routing
 - [x] 1.3.1 RED: Write failing integration test for POST /employees/{id}/salary/calculate (404 Not Found for missing route)
-- [ ] 1.3.2 GREEN: Register empty command handler and route
+- [x] 1.3.2 GREEN: Register empty command handler and route
 
 ## 1.4 Integration: Employee Lookup
 - [ ] 1.4.1 RED: Write failing test for non-existent employee ID -> 404 JSend fail

@@ -16,19 +16,15 @@ func (noopStore) GetByID(_ int) (EmployeeInfo, bool, error) {
 }
 
 func TestSalaryCalculateRouteMissing(t *testing.T) {
-	mux := router.New(nil, nil, nil, nil, nil)
+	mux := router.New(nil, nil, nil, nil, nil, NewCalculateHandler(noopStore{}))
 
-	req := httptest.NewRequest(http.MethodPost, "/employees/1/salary/calculate", nil)
+	req := httptest.NewRequest(http.MethodPost, "/v1/employees/1/salary/calculate", nil)
 	rec := httptest.NewRecorder()
 
 	mux.ServeHTTP(rec, req)
 
-	if rec.Code != http.StatusNotFound {
-		t.Fatalf("expected status %d, got %d", http.StatusNotFound, rec.Code)
-	}
-
-	if rec.Body.Len() == 0 {
-		t.Fatalf("expected body for missing route")
+	if rec.Code != http.StatusNotImplemented {
+		t.Fatalf("expected status %d, got %d", http.StatusNotImplemented, rec.Code)
 	}
 
 	var got map[string]interface{}

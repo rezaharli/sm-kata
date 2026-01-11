@@ -14,6 +14,7 @@ import (
 	infraEmployee "incubyte-sm-kata-rezaharli/internal/infrastructure/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
+	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/salary"
 )
 
 func main() {
@@ -46,14 +47,16 @@ func main() {
 	listHandler := employee.NewListHandler(&infraEmployee.ListRepo{DB: dbConn})
 	updateHandler := employee.NewUpdateHandler(&infraEmployee.UpdateRepo{DB: dbConn})
 	deleteHandler := employee.NewDeleteHandler(&infraEmployee.DeleteRepo{DB: dbConn})
+	salaryHandler := salary.NewCalculateHandler(salary.NoopLookup{})
 	routes := []string{
 		"POST /v1/employees",
 		"GET /v1/employees/{id}",
 		"GET /v1/employees",
 		"PUT /v1/employees/{id}",
 		"DELETE /v1/employees/{id}",
+		"POST /v1/employees/{id}/salary/calculate",
 	}
-	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler)
+	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler)
 
 	for _, route := range routes {
 		log.Println(route)

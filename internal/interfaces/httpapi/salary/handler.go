@@ -18,6 +18,12 @@ type EmployeeLookup interface {
 	GetByID(id int) (EmployeeInfo, bool, error)
 }
 
+type NoopLookup struct{}
+
+func (NoopLookup) GetByID(_ int) (EmployeeInfo, bool, error) {
+	return EmployeeInfo{}, false, nil
+}
+
 type CalculateHandler struct {
 	store EmployeeLookup
 }
@@ -32,4 +38,6 @@ func (h *CalculateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", map[string][]string{"id": {"must be greater than 0"}})
 		return
 	}
+
+	_ = httpapi.WriteFail(w, http.StatusNotImplemented, "not_implemented", "salary calculation not implemented", nil)
 }
