@@ -50,7 +50,7 @@
 - [x] 1.7.5 REFACTOR: Ensure clean separation of concerns in handler
 
 ## 1.8 Verification
-- [ ] 1.8.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
-- [ ] 1.8.2 REFACTOR: Split command/query repositories only if it reduces duplication.
-- [ ] 1.8.3 REFACTOR: Review all endpoints for consistent JSend structure
-- [ ] 1.8.4 VERIFY: Run full test suite covering all scenarios in spec.md
+- [x] 1.8.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
+- [x] 1.8.2 REFACTOR: Split command/query repositories only if it reduces duplication.
+- [x] 1.8.3 REFACTOR: Review all endpoints for consistent JSend structure
+- [x] 1.8.4 VERIFY: Run full test suite covering all scenarios in spec.md
