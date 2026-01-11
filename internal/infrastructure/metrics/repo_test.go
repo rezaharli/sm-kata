@@ -19,8 +19,20 @@ func TestCountryMetricsMultipleEmployees(t *testing.T) {
 	}
 
 	metrics, ok, err := repo.CountryMetrics("India")
-	if err == nil {
-		t.Fatalf("expected error, got metrics: %+v, ok=%v", metrics, ok)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !ok {
+		t.Fatalf("expected metrics to exist")
+	}
+	if metrics.MinSalary != 100000 {
+		t.Fatalf("expected min 100000, got %d", metrics.MinSalary)
+	}
+	if metrics.MaxSalary != 200000 {
+		t.Fatalf("expected max 200000, got %d", metrics.MaxSalary)
+	}
+	if metrics.AvgSalary != 150000 {
+		t.Fatalf("expected avg 150000, got %d", metrics.AvgSalary)
 	}
 }
 
@@ -37,8 +49,14 @@ func TestCountryMetricsAvgPrecision(t *testing.T) {
 	}
 
 	metrics, ok, err := repo.CountryMetrics("India")
-	if err == nil {
-		t.Fatalf("expected error, got metrics: %+v, ok=%v", metrics, ok)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !ok {
+		t.Fatalf("expected metrics to exist")
+	}
+	if metrics.AvgSalary != 100001 {
+		t.Fatalf("expected avg 100001, got %d", metrics.AvgSalary)
 	}
 }
 
@@ -52,8 +70,14 @@ func TestCountryMetricsSingleEmployee(t *testing.T) {
 	}
 
 	metrics, ok, err := repo.CountryMetrics("India")
-	if err == nil {
-		t.Fatalf("expected error, got metrics: %+v, ok=%v", metrics, ok)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !ok {
+		t.Fatalf("expected metrics to exist")
+	}
+	if metrics.MinSalary != 150000 || metrics.MaxSalary != 150000 || metrics.AvgSalary != 150000 {
+		t.Fatalf("expected min=max=avg=150000, got min=%d max=%d avg=%d", metrics.MinSalary, metrics.MaxSalary, metrics.AvgSalary)
 	}
 }
 
@@ -63,9 +87,12 @@ func TestCountryMetricsNoRows(t *testing.T) {
 
 	repo := NewRepo(dbConn)
 
-	metrics, ok, err := repo.CountryMetrics("India")
-	if err == nil {
-		t.Fatalf("expected error, got metrics: %+v, ok=%v", metrics, ok)
+	_, ok, err := repo.CountryMetrics("India")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if ok {
+		t.Fatalf("expected no metrics")
 	}
 }
 
@@ -82,8 +109,14 @@ func TestJobTitleMetricsMultipleEmployees(t *testing.T) {
 	}
 
 	metrics, ok, err := repo.JobTitleMetrics("Engineer")
-	if err == nil {
-		t.Fatalf("expected error, got metrics: %+v, ok=%v", metrics, ok)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !ok {
+		t.Fatalf("expected metrics to exist")
+	}
+	if metrics.AvgSalary != 150000 {
+		t.Fatalf("expected avg 150000, got %d", metrics.AvgSalary)
 	}
 }
 
@@ -93,8 +126,11 @@ func TestJobTitleMetricsNoRows(t *testing.T) {
 
 	repo := NewRepo(dbConn)
 
-	metrics, ok, err := repo.JobTitleMetrics("Engineer")
-	if err == nil {
-		t.Fatalf("expected error, got metrics: %+v, ok=%v", metrics, ok)
+	_, ok, err := repo.JobTitleMetrics("Engineer")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if ok {
+		t.Fatalf("expected no metrics")
 	}
 }

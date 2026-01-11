@@ -3,17 +3,17 @@
 ## 1.1 Repository Aggregation (SQLite)
 - [x] 1.1.1 RED: Add failing repo test for country metrics (multiple employees) asserting min/max/avg pulled from employees table (seed explicitly).
 - [x] 1.1.2 RED: Add failing repo test for avg precision (no rounding; exact minor-unit division).
-- [ ] 1.1.3 GREEN: Implement country metrics SQL aggregation (MIN/MAX/SUM plus row tally).
-- [ ] 1.1.4 GREEN: Compute avg using total salary and number of rows (no rounding; inputs are max 2 decimals).
+- [x] 1.1.3 GREEN: Implement country metrics SQL aggregation (MIN/MAX/SUM plus row tally).
+- [x] 1.1.4 GREEN: Compute avg using total salary and number of rows (no rounding; inputs are max 2 decimals).
 - [x] 1.1.5 RED: Add failing repo test for country metrics with single employee (min=max=avg=salary).
-- [ ] 1.1.6 GREEN: Ensure query handles single-row case correctly.
+- [x] 1.1.6 GREEN: Ensure query handles single-row case correctly.
 - [x] 1.1.7 RED: Add failing repo test for country metrics returning no rows -> expect empty metrics result.
-- [ ] 1.1.8 GREEN: Surface empty metrics result when no employees match.
+- [x] 1.1.8 GREEN: Surface empty metrics result when no employees match.
 - [ ] 1.1.9 REFACTOR: Extract shared aggregation helper struct to reuse for job title metrics.
 - [x] 1.1.10 RED: Add failing repo test for job title metrics (multiple employees) asserting avg.
-- [ ] 1.1.11 GREEN: Implement job title metrics query reusing aggregation helper.
+- [x] 1.1.11 GREEN: Implement job title metrics query reusing aggregation helper.
 - [x] 1.1.12 RED: Add failing repo test for job title metrics no rows -> expect empty metrics result.
-- [ ] 1.1.13 GREEN: Return empty metrics result for job title miss.
+- [x] 1.1.13 GREEN: Return empty metrics result for job title miss.
 - [ ] 1.1.14 REFACTOR: Ensure repository errors wrap DB errors cleanly for handler mapping.
 
 ## 1.2 Query Handler: Country Metrics Endpoint
