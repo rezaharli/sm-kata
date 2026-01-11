@@ -34,11 +34,11 @@
 - [x] 1.5.3 REFACTOR: Ensure consistent JSend array envelope
 
 ## 1.6 Update (PUT /employees/{id})
-- [ ] 1.6.1 RED: Write failing test for valid update (Happy Path) -> 200 JSend success
+- [x] 1.6.1 RED: Write failing test for valid update (Happy Path) -> 200 JSend success
 - [ ] 1.6.2 GREEN: Implement command handler + command repo Update
-- [ ] 1.6.3 RED: Write failing tests for missing fields (strict full replace) -> 400 JSend fail
+- [x] 1.6.3 RED: Write failing tests for missing fields (strict full replace) -> 400 JSend fail
 - [ ] 1.6.4 GREEN: Implement Strict Validation (require all fields)
-- [ ] 1.6.5 RED: Write failing test for non-existent ID -> 404 JSend fail
+- [x] 1.6.5 RED: Write failing test for non-existent ID -> 404 JSend fail
 - [ ] 1.6.6 GREEN: Handle Not Found on Update
 - [ ] 1.6.7 REFACTOR: Reuse validation logic from Create
 
