@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"incubyte-sm-kata-rezaharli/internal/domain/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi"
 )
 
@@ -85,29 +86,13 @@ func (h *CreateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fields := map[string][]string{}
-	fullName := strings.TrimSpace(payload.FullName)
-	jobTitle := strings.TrimSpace(payload.JobTitle)
-	country := strings.TrimSpace(payload.Country)
-	if fullName == "" {
-		fields["full_name"] = []string{"is required"}
-	}
-	if jobTitle == "" {
-		fields["job_title"] = []string{"is required"}
-	}
-	if country == "" {
-		fields["country"] = []string{"is required"}
-	}
-
 	salaryRaw := strings.TrimSpace(payload.Salary.String())
 	if salaryRaw == "" {
-		fields["salary"] = []string{"is required"}
-	} else if strings.HasPrefix(salaryRaw, "-") {
-		fields["salary"] = []string{"must be greater than 0"}
+		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", map[string][]string{"salary": {"is required"}})
+		return
 	}
-
-	if len(fields) > 0 {
-		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", fields)
+	if strings.HasPrefix(salaryRaw, "-") {
+		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", map[string][]string{"salary": {"must be greater than 0"}})
 		return
 	}
 
@@ -117,10 +102,16 @@ func (h *CreateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	validated, fields := employee.ValidateFields(payload.FullName, payload.JobTitle, payload.Country, salaryMinor)
+	if len(fields) > 0 {
+		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", fields)
+		return
+	}
+
 	id, err := h.store.Create(CreateEmployee{
-		FullName: fullName,
-		JobTitle: jobTitle,
-		Country:  country,
+		FullName: validated.FullName,
+		JobTitle: validated.JobTitle,
+		Country:  validated.Country,
 		Salary:   salaryMinor,
 	})
 	if err != nil {

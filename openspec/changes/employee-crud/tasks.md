@@ -17,7 +17,7 @@
 - [x] 1.3.2 GREEN: Implement command handler + command repo Create (Minimal pass)
 - [x] 1.3.3 RED: Write failing tests for validation (missing fields, salary <= 0, wrong types)
 - [x] 1.3.4 GREEN: Implement strict payload validation and 400 JSend fail response
-- [ ] 1.3.5 REFACTOR: Extract validation logic to shared domain helper
+- [x] 1.3.5 REFACTOR: Extract validation logic to shared domain helper
 
 ## 1.4 Read by ID (GET /employees/{id})
 - [ ] 1.4.1 RED: Write failing test for existing ID (Happy Path) -> 200 JSend success
