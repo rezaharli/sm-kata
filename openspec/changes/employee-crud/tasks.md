@@ -6,9 +6,9 @@
 - [x] 1.1.3 REFACTOR: Create test helper to initialize in-memory/temp DB for test isolation
 
 ## 1.2 Cross-Cutting: JSend & Error Handling
-- [ ] 1.2.1 RED: Write failing tests for JSend envelope helpers (success, fail, error)
+- [x] 1.2.1 RED: Write failing tests for JSend envelope helpers (success, fail, error)
 - [ ] 1.2.2 GREEN: Implement JSend helper functions and response types
-- [ ] 1.2.3 RED: Write failing tests for global error handling (malformed JSON -> 400 "invalid request body")
+- [x] 1.2.3 RED: Write failing tests for global error handling (malformed JSON -> 400 "invalid request body")
 - [ ] 1.2.4 GREEN: Implement middleware/helper for JSON decoding and error formatting
 - [ ] 1.2.5 REFACTOR: add helper ParsePositiveIntParam()
 
