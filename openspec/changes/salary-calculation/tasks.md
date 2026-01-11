@@ -19,9 +19,9 @@
 
 ## 1.4 Integration: Employee Lookup
 - [x] 1.4.1 RED: Write failing test for non-existent employee ID -> 404 JSend fail
-- [ ] 1.4.2 GREEN: Integrate query repo to fetch employee (check existence and salary)
-- [x] 1.4.3 RED: Mock Employee Repo to return employee with specific country + salary for calculation test
-- [ ] 1.4.4 GREEN: Wire up Repo result to Calculator logic
+- [x] 1.4.2 GREEN: Integrate query repo to fetch employee (check existence and salary)
+- [x] 1.4.4 GREEN: Wire up Repo result to Calculator logic
+
 
 ## 1.5 Full Calculation Response
 - [ ] 1.5.1 RED: Write failing test for full success response structure (JSend data fields)

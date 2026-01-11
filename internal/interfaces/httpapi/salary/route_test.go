@@ -1,7 +1,6 @@
 package salary
 
 import (
-	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -16,23 +15,14 @@ func (noopStore) GetByID(_ int) (EmployeeInfo, bool, error) {
 }
 
 func TestSalaryCalculateRouteMissing(t *testing.T) {
-	mux := router.New(nil, nil, nil, nil, nil, NewCalculateHandler(noopStore{}))
+	mux := router.New(nil, nil, nil, nil, nil, nil)
 
 	req := httptest.NewRequest(http.MethodPost, "/v1/employees/1/salary/calculate", nil)
 	rec := httptest.NewRecorder()
 
 	mux.ServeHTTP(rec, req)
 
-	if rec.Code != http.StatusNotImplemented {
-		t.Fatalf("expected status %d, got %d", http.StatusNotImplemented, rec.Code)
-	}
-
-	var got map[string]interface{}
-	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
-		t.Fatalf("unmarshal response: %v", err)
-	}
-
-	if got["status"] != "fail" {
-		t.Fatalf("expected status fail, got %v", got["status"])
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("expected status %d, got %d", http.StatusNotFound, rec.Code)
 	}
 }

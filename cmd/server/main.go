@@ -12,6 +12,7 @@ import (
 	"incubyte-sm-kata-rezaharli/internal/config"
 	"incubyte-sm-kata-rezaharli/internal/infrastructure/db"
 	infraEmployee "incubyte-sm-kata-rezaharli/internal/infrastructure/employee"
+	infraSalary "incubyte-sm-kata-rezaharli/internal/infrastructure/salary"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/employee"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/salary"
@@ -47,7 +48,7 @@ func main() {
 	listHandler := employee.NewListHandler(&infraEmployee.ListRepo{DB: dbConn})
 	updateHandler := employee.NewUpdateHandler(&infraEmployee.UpdateRepo{DB: dbConn})
 	deleteHandler := employee.NewDeleteHandler(&infraEmployee.DeleteRepo{DB: dbConn})
-	salaryHandler := salary.NewCalculateHandler(salary.NoopLookup{})
+	salaryHandler := salary.NewCalculateHandler(&infraSalary.EmployeeRepo{DB: dbConn})
 	routes := []string{
 		"POST /v1/employees",
 		"GET /v1/employees/{id}",
