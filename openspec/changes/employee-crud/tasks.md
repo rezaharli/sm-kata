@@ -10,7 +10,7 @@
 - [x] 1.2.2 GREEN: Implement JSend helper functions and response types
 - [x] 1.2.3 RED: Write failing tests for global error handling (malformed JSON -> 400 "invalid request body")
 - [x] 1.2.4 GREEN: Implement middleware/helper for JSON decoding and error formatting
-- [ ] 1.2.5 REFACTOR: add helper ParsePositiveIntParam()
+- [x] 1.2.5 REFACTOR: add helper ParsePositiveIntParam()
 
 ## 1.3 Create (POST /employees)
 - [ ] 1.3.1 RED: Write failing test for valid POST (Happy Path) -> 201 JSend success
