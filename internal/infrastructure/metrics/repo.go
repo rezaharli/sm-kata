@@ -3,22 +3,12 @@ package metrics
 import (
 	"database/sql"
 	"fmt"
+
+	httpMetrics "incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/metrics"
 )
 
 type Repo struct {
 	DB *sql.DB
-}
-
-type CountryMetrics struct {
-	Country   string
-	MinSalary int
-	MaxSalary int
-	AvgSalary int
-}
-
-type JobTitleMetrics struct {
-	JobTitle  string
-	AvgSalary int
 }
 
 func NewRepo(db *sql.DB) *Repo {
@@ -32,35 +22,35 @@ type aggregation struct {
 	sum   sql.NullInt64
 }
 
-func (r *Repo) CountryMetrics(country string) (CountryMetrics, bool, error) {
+func (r *Repo) CountryMetrics(country string) (httpMetrics.CountryMetrics, bool, error) {
 	agg, ok, err := r.countryAggregation(country)
 	if err != nil {
-		return CountryMetrics{}, false, err
+		return httpMetrics.CountryMetrics{}, false, err
 	}
 	if !ok {
-		return CountryMetrics{}, false, nil
+		return httpMetrics.CountryMetrics{}, false, nil
 	}
 
-	avg := int(agg.sum.Int64 / int64(agg.count))
-	return CountryMetrics{
+	avg := agg.sum.Int64 / int64(agg.count)
+	return httpMetrics.CountryMetrics{
 		Country:   country,
-		MinSalary: int(agg.min.Int64),
-		MaxSalary: int(agg.max.Int64),
+		MinSalary: agg.min.Int64,
+		MaxSalary: agg.max.Int64,
 		AvgSalary: avg,
 	}, true, nil
 }
 
-func (r *Repo) JobTitleMetrics(jobTitle string) (JobTitleMetrics, bool, error) {
+func (r *Repo) JobTitleMetrics(jobTitle string) (httpMetrics.JobTitleMetrics, bool, error) {
 	agg, ok, err := r.jobTitleAggregation(jobTitle)
 	if err != nil {
-		return JobTitleMetrics{}, false, err
+		return httpMetrics.JobTitleMetrics{}, false, err
 	}
 	if !ok {
-		return JobTitleMetrics{}, false, nil
+		return httpMetrics.JobTitleMetrics{}, false, nil
 	}
 
-	avg := int(agg.sum.Int64 / int64(agg.count))
-	return JobTitleMetrics{
+	avg := agg.sum.Int64 / int64(agg.count)
+	return httpMetrics.JobTitleMetrics{
 		JobTitle:  jobTitle,
 		AvgSalary: avg,
 	}, true, nil

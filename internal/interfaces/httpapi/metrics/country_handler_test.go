@@ -25,7 +25,7 @@ func (f *fakeCountryRepo) CountryMetrics(_ string) (CountryMetrics, bool, error)
 }
 
 func TestCountryMetricsRouteMissing(t *testing.T) {
-	mux := router.New(nil, nil, nil, nil, nil, nil)
+	mux := router.New(nil, nil, nil, nil, nil, nil, nil)
 
 	req := httptest.NewRequest(http.MethodGet, "/metrics/salary/country/India", nil)
 	rec := httptest.NewRecorder()

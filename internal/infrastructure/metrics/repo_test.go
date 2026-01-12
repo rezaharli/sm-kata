@@ -25,13 +25,13 @@ func TestCountryMetricsMultipleEmployees(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected metrics to exist")
 	}
-	if metrics.MinSalary != 100000 {
+	if metrics.MinSalary != int64(100000) {
 		t.Fatalf("expected min 100000, got %d", metrics.MinSalary)
 	}
-	if metrics.MaxSalary != 200000 {
+	if metrics.MaxSalary != int64(200000) {
 		t.Fatalf("expected max 200000, got %d", metrics.MaxSalary)
 	}
-	if metrics.AvgSalary != 150000 {
+	if metrics.AvgSalary != int64(150000) {
 		t.Fatalf("expected avg 150000, got %d", metrics.AvgSalary)
 	}
 }
@@ -55,7 +55,7 @@ func TestCountryMetricsAvgPrecision(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected metrics to exist")
 	}
-	if metrics.AvgSalary != 100001 {
+	if metrics.AvgSalary != int64(100001) {
 		t.Fatalf("expected avg 100001, got %d", metrics.AvgSalary)
 	}
 }
@@ -76,7 +76,7 @@ func TestCountryMetricsSingleEmployee(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected metrics to exist")
 	}
-	if metrics.MinSalary != 150000 || metrics.MaxSalary != 150000 || metrics.AvgSalary != 150000 {
+	if metrics.MinSalary != int64(150000) || metrics.MaxSalary != int64(150000) || metrics.AvgSalary != int64(150000) {
 		t.Fatalf("expected min=max=avg=150000, got min=%d max=%d avg=%d", metrics.MinSalary, metrics.MaxSalary, metrics.AvgSalary)
 	}
 }
@@ -115,7 +115,7 @@ func TestJobTitleMetricsMultipleEmployees(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected metrics to exist")
 	}
-	if metrics.AvgSalary != 150000 {
+	if metrics.AvgSalary != int64(150000) {
 		t.Fatalf("expected avg 150000, got %d", metrics.AvgSalary)
 	}
 }
