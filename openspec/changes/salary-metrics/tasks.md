@@ -43,6 +43,6 @@
 - [x] 1.3.11 REFACTOR: Share validation and response mapping with country handler.
 
 ## 1.4 Verification
-- [ ] 1.4.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
-- [ ] 1.4.2 REFACTOR: Split command/query repositories only if it reduces duplication.
-- [ ] 1.4.3 VERIFY: Run full suite to confirm scenarios in `specs/metrics/spec.md` are covered (repo + handler).
+- [x] 1.4.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
+- [x] 1.4.2 REFACTOR: Split command/query repositories only if it reduces duplication.
+- [x] 1.4.3 VERIFY: Run full suite to confirm scenarios in `specs/metrics/spec.md` are covered (repo + handler).
