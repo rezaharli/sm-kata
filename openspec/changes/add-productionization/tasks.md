@@ -1,10 +1,10 @@
 ## 1. RED
-- [ ] 1.1 Add handler test for GET /healthz returning 200 + JSend success
-- [ ] 1.2 Add handler test for /healthz when DB ping fails (if DB required)
-- [ ] 1.3 Add unit test for config validation failing on missing env vars
-- [ ] 1.4 Add unit test for repository error logging with operation name
-- [ ] 1.5 Define documentation target (OpenAPI file or README section)
-- [ ] 1.6 Define container runtime requirements (ports, env vars, DB path)
+- [x] 1.1 Add handler test for GET /healthz returning 200 + JSend success
+- [x] 1.2 Add handler test for /healthz when DB ping fails (if DB required)
+- [x] 1.3 Add unit test for config validation failing on missing env vars
+- [x] 1.4 Add unit test for repository error logging with operation name
+- [x] 1.5 Define documentation target (OpenAPI file or README section)
+- [x] 1.6 Define container runtime requirements (ports, env vars, DB path)
 
 ## 2. GREEN
 - [ ] 2.1 Implement /healthz handler with JSend success body

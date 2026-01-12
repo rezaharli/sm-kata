@@ -15,6 +15,7 @@ import (
 	infraMetrics "incubyte-sm-kata-rezaharli/internal/infrastructure/metrics"
 	infraSalary "incubyte-sm-kata-rezaharli/internal/infrastructure/salary"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/employee"
+	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/health"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/metrics"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/salary"
@@ -24,16 +25,12 @@ func main() {
 	if err := config.LoadEnv(".env"); err != nil && !os.IsNotExist(err) {
 		log.Fatalf("load env: %v", err)
 	}
+	if err := config.ValidateRequiredEnv([]string{"APP_PORT", "APP_DB_PATH"}); err != nil {
+		log.Fatalf("config: %v", err)
+	}
 
 	port := os.Getenv("APP_PORT")
-	if port == "" {
-		port = "8080"
-	}
-
 	dbPath := os.Getenv("APP_DB_PATH")
-	if dbPath == "" {
-		dbPath = "app.db"
-	}
 
 	dbConn, err := sql.Open("sqlite", fmt.Sprintf("file:%s?_pragma=foreign_keys(1)", dbPath))
 	if err != nil {
@@ -63,7 +60,8 @@ func main() {
 		"GET /metrics/salary/country/{country}",
 		"GET /metrics/salary/job-title/{jobTitle}",
 	}
-	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler, countryMetricsHandler, jobTitleMetricsHandler)
+	healthHandler := health.NewHandler(dbConn)
+	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler, countryMetricsHandler, jobTitleMetricsHandler, healthHandler)
 
 	for _, route := range routes {
 		log.Println(route)

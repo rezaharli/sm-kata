@@ -24,7 +24,7 @@ func (f *fakeJobTitleRepo) JobTitleMetrics(_ string) (domainMetrics.JobTitleMetr
 }
 
 func TestJobTitleMetricsRouteMissing(t *testing.T) {
-	mux := router.New(nil, nil, nil, nil, nil, nil, nil, nil)
+	mux := router.New(nil, nil, nil, nil, nil, nil, nil, nil, nil)
 
 	req := httptest.NewRequest(http.MethodGet, "/metrics/salary/job-title/Engineer", nil)
 	rec := httptest.NewRecorder()
