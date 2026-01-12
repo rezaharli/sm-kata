@@ -30,7 +30,15 @@ type SalaryCalculateHandler interface {
 	ServeHTTP(w http.ResponseWriter, r *http.Request)
 }
 
-func New(employeeCreate EmployeeCreateHandler, employeeGet EmployeeGetHandler, employeeList EmployeeListHandler, employeeUpdate EmployeeUpdateHandler, employeeDelete EmployeeDeleteHandler, salaryCalculate SalaryCalculateHandler) http.Handler {
+type CountryMetricsHandler interface {
+	ServeHTTP(w http.ResponseWriter, r *http.Request)
+}
+
+type JobTitleMetricsHandler interface {
+	ServeHTTP(w http.ResponseWriter, r *http.Request)
+}
+
+func New(employeeCreate EmployeeCreateHandler, employeeGet EmployeeGetHandler, employeeList EmployeeListHandler, employeeUpdate EmployeeUpdateHandler, employeeDelete EmployeeDeleteHandler, salaryCalculate SalaryCalculateHandler, countryMetrics CountryMetricsHandler, jobTitleMetrics JobTitleMetricsHandler) http.Handler {
 	r := chi.NewRouter()
 	if employeeCreate != nil {
 		r.Post("/v1/employees", employeeCreate.ServeHTTP)
@@ -49,6 +57,12 @@ func New(employeeCreate EmployeeCreateHandler, employeeGet EmployeeGetHandler, e
 	}
 	if salaryCalculate != nil {
 		r.Post("/v1/employees/{id}/salary/calculate", salaryCalculate.ServeHTTP)
+	}
+	if countryMetrics != nil {
+		r.Get("/metrics/salary/country/{country}", countryMetrics.ServeHTTP)
+	}
+	if jobTitleMetrics != nil {
+		r.Get("/metrics/salary/job-title/{jobTitle}", jobTitleMetrics.ServeHTTP)
 	}
 
 	return r

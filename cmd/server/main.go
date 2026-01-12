@@ -12,8 +12,10 @@ import (
 	"incubyte-sm-kata-rezaharli/internal/config"
 	"incubyte-sm-kata-rezaharli/internal/infrastructure/db"
 	infraEmployee "incubyte-sm-kata-rezaharli/internal/infrastructure/employee"
+	infraMetrics "incubyte-sm-kata-rezaharli/internal/infrastructure/metrics"
 	infraSalary "incubyte-sm-kata-rezaharli/internal/infrastructure/salary"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/employee"
+	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/metrics"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/salary"
 )
@@ -49,6 +51,8 @@ func main() {
 	updateHandler := employee.NewUpdateHandler(&infraEmployee.UpdateRepo{DB: dbConn})
 	deleteHandler := employee.NewDeleteHandler(&infraEmployee.DeleteRepo{DB: dbConn})
 	salaryHandler := salary.NewCalculateHandler(&infraSalary.EmployeeRepo{DB: dbConn})
+	countryMetricsHandler := metrics.NewCountryHandler(&infraMetrics.Repo{DB: dbConn})
+	jobTitleMetricsHandler := metrics.NewJobTitleHandler(&infraMetrics.Repo{DB: dbConn})
 	routes := []string{
 		"POST /v1/employees",
 		"GET /v1/employees/{id}",
@@ -56,8 +60,10 @@ func main() {
 		"PUT /v1/employees/{id}",
 		"DELETE /v1/employees/{id}",
 		"POST /v1/employees/{id}/salary/calculate",
+		"GET /metrics/salary/country/{country}",
+		"GET /metrics/salary/job-title/{jobTitle}",
 	}
-	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler)
+	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler, countryMetricsHandler, jobTitleMetricsHandler)
 
 	for _, route := range routes {
 		log.Println(route)
