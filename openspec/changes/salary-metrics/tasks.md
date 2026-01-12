@@ -17,15 +17,15 @@
 - [x] 1.1.14 REFACTOR: Ensure repository errors wrap DB errors cleanly for handler mapping.
 
 ## 1.2 Query Handler: Country Metrics Endpoint
-- [ ] 1.2.1 RED: Add failing integration test that GET `/metrics/salary/country/{country}` route is registered (initial 404).
+- [x] 1.2.1 RED: Add failing integration test that GET `/metrics/salary/country/{country}` route is registered (initial 404).
 - [ ] 1.2.2 GREEN: Register route and stub query handler returning 501/placeholder.
-- [ ] 1.2.3 RED: Add failing handler test for empty/whitespace country (after URL decode) -> 400 JSend fail `validation_error` with `fields.country`.
+- [x] 1.2.3 RED: Add failing handler test for empty/whitespace country (after URL decode) -> 400 JSend fail `validation_error` with `fields.country`.
 - [ ] 1.2.4 GREEN: Implement path param parsing/trim validation.
-- [ ] 1.2.5 RED: Add failing handler test for empty metrics result -> 200 JSend success with empty metrics.
+- [x] 1.2.5 RED: Add failing handler test for empty metrics result -> 200 JSend success with empty metrics.
 - [ ] 1.2.6 GREEN: Map repo empty result to 200 success response.
-- [ ] 1.2.7 RED: Add failing handler test for DB error (repo error) -> 500 JSend error `internal_error`.
+- [x] 1.2.7 RED: Add failing handler test for DB error (repo error) -> 500 JSend error `internal_error`.
 - [ ] 1.2.8 GREEN: Propagate unexpected errors to 500 handler.
-- [ ] 1.2.9 RED: Add failing handler test for success (multiple employees) verifying JSend success envelope and fields `country`, `min_salary`, `max_salary`, `avg_salary`.
+- [x] 1.2.9 RED: Add failing handler test for success (multiple employees) verifying JSend success envelope and fields `country`, `min_salary`, `max_salary`, `avg_salary`.
 - [ ] 1.2.10 GREEN: Wire handler to repository and build response payload.
 - [ ] 1.2.11 REFACTOR: Keep handler thin; reuse existing JSend helpers and shared error mapping utilities.
 
