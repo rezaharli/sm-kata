@@ -8,12 +8,6 @@ import (
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 )
 
-type noopStore struct{}
-
-func (noopStore) GetByID(_ int) (EmployeeInfo, bool, error) {
-	return EmployeeInfo{}, false, nil
-}
-
 func TestSalaryCalculateRouteMissing(t *testing.T) {
 	mux := router.New(nil, nil, nil, nil, nil, nil, nil, nil)
 

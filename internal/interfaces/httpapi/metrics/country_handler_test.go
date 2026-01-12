@@ -9,18 +9,19 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
+	domainMetrics "incubyte-sm-kata-rezaharli/internal/domain/metrics"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 )
 
 var errFake = errors.New("db error")
 
 type fakeCountryRepo struct {
-	returnMetrics CountryMetrics
+	returnMetrics domainMetrics.CountryMetrics
 	exists        bool
 	returnErr     error
 }
 
-func (f *fakeCountryRepo) CountryMetrics(_ string) (CountryMetrics, bool, error) {
+func (f *fakeCountryRepo) CountryMetrics(_ string) (domainMetrics.CountryMetrics, bool, error) {
 	return f.returnMetrics, f.exists, f.returnErr
 }
 
@@ -129,7 +130,7 @@ func TestCountryMetricsRepoError(t *testing.T) {
 }
 
 func TestCountryMetricsSuccess(t *testing.T) {
-	store := &fakeCountryRepo{exists: true, returnMetrics: CountryMetrics{Country: "India", MinSalary: 100000, MaxSalary: 200000, AvgSalary: 150000}}
+	store := &fakeCountryRepo{exists: true, returnMetrics: domainMetrics.CountryMetrics{Country: "India", MinSalary: 100000, MaxSalary: 200000, AvgSalary: 150000}}
 	handler := NewCountryHandler(store)
 
 	r := chi.NewRouter()

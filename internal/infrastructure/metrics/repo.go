@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	httpMetrics "incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/metrics"
+	domainMetrics "incubyte-sm-kata-rezaharli/internal/domain/metrics"
 )
 
 type Repo struct {
@@ -22,17 +22,17 @@ type aggregation struct {
 	sum   sql.NullInt64
 }
 
-func (r *Repo) CountryMetrics(country string) (httpMetrics.CountryMetrics, bool, error) {
+func (r *Repo) CountryMetrics(country string) (domainMetrics.CountryMetrics, bool, error) {
 	agg, ok, err := r.countryAggregation(country)
 	if err != nil {
-		return httpMetrics.CountryMetrics{}, false, err
+		return domainMetrics.CountryMetrics{}, false, err
 	}
 	if !ok {
-		return httpMetrics.CountryMetrics{}, false, nil
+		return domainMetrics.CountryMetrics{}, false, nil
 	}
 
 	avg := agg.sum.Int64 / int64(agg.count)
-	return httpMetrics.CountryMetrics{
+	return domainMetrics.CountryMetrics{
 		Country:   country,
 		MinSalary: agg.min.Int64,
 		MaxSalary: agg.max.Int64,
@@ -40,17 +40,17 @@ func (r *Repo) CountryMetrics(country string) (httpMetrics.CountryMetrics, bool,
 	}, true, nil
 }
 
-func (r *Repo) JobTitleMetrics(jobTitle string) (httpMetrics.JobTitleMetrics, bool, error) {
+func (r *Repo) JobTitleMetrics(jobTitle string) (domainMetrics.JobTitleMetrics, bool, error) {
 	agg, ok, err := r.jobTitleAggregation(jobTitle)
 	if err != nil {
-		return httpMetrics.JobTitleMetrics{}, false, err
+		return domainMetrics.JobTitleMetrics{}, false, err
 	}
 	if !ok {
-		return httpMetrics.JobTitleMetrics{}, false, nil
+		return domainMetrics.JobTitleMetrics{}, false, nil
 	}
 
 	avg := agg.sum.Int64 / int64(agg.count)
-	return httpMetrics.JobTitleMetrics{
+	return domainMetrics.JobTitleMetrics{
 		JobTitle:  jobTitle,
 		AvgSalary: avg,
 	}, true, nil

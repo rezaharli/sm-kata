@@ -9,16 +9,17 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
+	domainMetrics "incubyte-sm-kata-rezaharli/internal/domain/metrics"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/router"
 )
 
 type fakeJobTitleRepo struct {
-	returnMetrics JobTitleMetrics
+	returnMetrics domainMetrics.JobTitleMetrics
 	exists        bool
 	returnErr     error
 }
 
-func (f *fakeJobTitleRepo) JobTitleMetrics(_ string) (JobTitleMetrics, bool, error) {
+func (f *fakeJobTitleRepo) JobTitleMetrics(_ string) (domainMetrics.JobTitleMetrics, bool, error) {
 	return f.returnMetrics, f.exists, f.returnErr
 }
 
@@ -101,7 +102,7 @@ func TestJobTitleMetricsEmptyResult(t *testing.T) {
 }
 
 func TestJobTitleMetricsSuccess(t *testing.T) {
-	store := &fakeJobTitleRepo{exists: true, returnMetrics: JobTitleMetrics{JobTitle: "Engineer", AvgSalary: 150000}}
+	store := &fakeJobTitleRepo{exists: true, returnMetrics: domainMetrics.JobTitleMetrics{JobTitle: "Engineer", AvgSalary: 150000}}
 	handler := NewJobTitleHandler(store)
 
 	r := chi.NewRouter()

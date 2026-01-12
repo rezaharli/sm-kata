@@ -5,11 +5,12 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
+	domainMetrics "incubyte-sm-kata-rezaharli/internal/domain/metrics"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi"
 )
 
 type JobTitleRepo interface {
-	JobTitleMetrics(jobTitle string) (JobTitleMetrics, bool, error)
+	JobTitleMetrics(jobTitle string) (domainMetrics.JobTitleMetrics, bool, error)
 }
 
 type JobTitleHandler struct {

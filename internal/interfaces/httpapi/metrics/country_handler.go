@@ -7,23 +7,12 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
+	domainMetrics "incubyte-sm-kata-rezaharli/internal/domain/metrics"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi"
 )
 
-type CountryMetrics struct {
-	Country   string
-	MinSalary int64
-	MaxSalary int64
-	AvgSalary int64
-}
-
-type JobTitleMetrics struct {
-	JobTitle  string
-	AvgSalary int64
-}
-
 type CountryRepo interface {
-	CountryMetrics(country string) (CountryMetrics, bool, error)
+	CountryMetrics(country string) (domainMetrics.CountryMetrics, bool, error)
 }
 
 type CountryHandler struct {
@@ -74,7 +63,7 @@ func writeEmptySuccess(w http.ResponseWriter) {
 	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{})
 }
 
-func writeCountrySuccess(w http.ResponseWriter, metrics CountryMetrics) {
+func writeCountrySuccess(w http.ResponseWriter, metrics domainMetrics.CountryMetrics) {
 	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{
 		"country":    metrics.Country,
 		"min_salary": float64(metrics.MinSalary) / 100,
@@ -83,7 +72,7 @@ func writeCountrySuccess(w http.ResponseWriter, metrics CountryMetrics) {
 	})
 }
 
-func writeJobTitleSuccess(w http.ResponseWriter, metrics JobTitleMetrics) {
+func writeJobTitleSuccess(w http.ResponseWriter, metrics domainMetrics.JobTitleMetrics) {
 	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{
 		"job_title":  metrics.JobTitle,
 		"avg_salary": float64(metrics.AvgSalary) / 100,
