@@ -48,6 +48,20 @@ go run ./cmd/server
 
 The server listens on `APP_PORT` (default 8080).
 
+### Docker Compose
+
+Build and run with Compose:
+
+```bash
+docker compose up --build
+```
+
+Stop the stack:
+
+```bash
+docker compose down
+```
+
 ## API Endpoints
 
 Base URL: `http://localhost:8080`

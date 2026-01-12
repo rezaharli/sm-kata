@@ -1,11 +1,15 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
 	_ "modernc.org/sqlite"
 
@@ -66,8 +70,33 @@ func main() {
 	for _, route := range routes {
 		log.Println(route)
 	}
+	server := &http.Server{
+		Addr:    fmt.Sprintf(":%s", port),
+		Handler: mux,
+	}
+
+	shutdownErrors := make(chan error, 1)
+	go func() {
+		shutdownErrors <- waitForShutdown(server, 10*time.Second)
+	}()
+
 	log.Printf("listening on :%s", port)
-	if err := http.ListenAndServe(fmt.Sprintf(":%s", port), mux); err != nil {
+	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("server: %v", err)
 	}
+
+	if err := <-shutdownErrors; err != nil {
+		log.Fatalf("shutdown: %v", err)
+	}
+}
+
+func waitForShutdown(server *http.Server, timeout time.Duration) error {
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
+	<-stop
+
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+
+	return server.Shutdown(ctx)
 }
