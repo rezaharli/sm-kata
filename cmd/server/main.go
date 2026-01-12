@@ -52,6 +52,7 @@ func main() {
 	deleteHandler := employee.NewDeleteHandler(&infraEmployee.DeleteRepo{DB: dbConn})
 	salaryHandler := salary.NewCalculateHandler(&infraSalary.EmployeeRepo{DB: dbConn})
 	countryMetricsHandler := metrics.NewCountryHandler(&infraMetrics.Repo{DB: dbConn})
+	jobTitleMetricsHandler := metrics.NewJobTitleHandler(&infraMetrics.Repo{DB: dbConn})
 	routes := []string{
 		"POST /v1/employees",
 		"GET /v1/employees/{id}",
@@ -60,8 +61,9 @@ func main() {
 		"DELETE /v1/employees/{id}",
 		"POST /v1/employees/{id}/salary/calculate",
 		"GET /metrics/salary/country/{country}",
+		"GET /metrics/salary/job-title/{jobTitle}",
 	}
-	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler, countryMetricsHandler)
+	mux := router.New(createHandler, getHandler, listHandler, updateHandler, deleteHandler, salaryHandler, countryMetricsHandler, jobTitleMetricsHandler)
 
 	for _, route := range routes {
 		log.Println(route)

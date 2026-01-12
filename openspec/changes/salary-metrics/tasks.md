@@ -33,13 +33,13 @@
 - [x] 1.3.1 RED: Add failing integration test that GET `/metrics/salary/job-title/{jobTitle}` route is registered.
 - [ ] 1.3.2 GREEN: Register route and stub query handler.
 - [x] 1.3.3 RED: Add failing handler test for empty/whitespace jobTitle (after URL decode) -> 400 JSend fail `validation_error` with `fields.job_title`.
-- [ ] 1.3.4 GREEN: Implement job title path param validation.
+- [x] 1.3.4 GREEN: Implement job title path param validation.
 - [x] 1.3.5 RED: Add failing handler test for empty metrics result -> 200 JSend success with empty metrics.
-- [ ] 1.3.6 GREEN: Map repo empty result to 200 success response.
+- [x] 1.3.6 GREEN: Map repo empty result to 200 success response.
 - [x] 1.3.7 RED: Add failing handler test for success verifying JSend success envelope and fields `job_title`, `avg_salary`.
-- [ ] 1.3.8 GREEN: Wire handler to repository aggregation helper.
+- [x] 1.3.8 GREEN: Wire handler to repository aggregation helper.
 - [x] 1.3.9 RED: Add failing handler test for DB error -> 500 JSend error.
-- [ ] 1.3.10 GREEN: Propagate unexpected errors to 500 handler.
+- [x] 1.3.10 GREEN: Propagate unexpected errors to 500 handler.
 - [ ] 1.3.11 REFACTOR: Share validation and response mapping with country handler.
 
 ## 1.4 Verification
