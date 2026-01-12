@@ -29,16 +29,13 @@ func (h *JobTitleHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	metrics, ok, err := h.repo.JobTitleMetrics(jobTitle)
 	if err != nil {
-		_ = httpapi.WriteError(w, http.StatusInternalServerError, "internal_error", "an internal server error occurred")
+		writeInternalError(w)
 		return
 	}
 	if !ok {
-		_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{})
+		writeEmptySuccess(w)
 		return
 	}
 
-	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{
-		"job_title":  metrics.JobTitle,
-		"avg_salary": float64(metrics.AvgSalary) / 100,
-	})
+	writeJobTitleSuccess(w, metrics)
 }

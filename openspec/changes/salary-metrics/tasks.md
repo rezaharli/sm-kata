@@ -40,7 +40,7 @@
 - [x] 1.3.8 GREEN: Wire handler to repository aggregation helper.
 - [x] 1.3.9 RED: Add failing handler test for DB error -> 500 JSend error.
 - [x] 1.3.10 GREEN: Propagate unexpected errors to 500 handler.
-- [ ] 1.3.11 REFACTOR: Share validation and response mapping with country handler.
+- [x] 1.3.11 REFACTOR: Share validation and response mapping with country handler.
 
 ## 1.4 Verification
 - [ ] 1.4.1 REFACTOR: Extract interfaces only if tests become painful; keep them small (1–5 methods).
