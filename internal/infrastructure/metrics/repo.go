@@ -5,10 +5,12 @@ import (
 	"fmt"
 
 	domainMetrics "incubyte-sm-kata-rezaharli/internal/domain/metrics"
+	"incubyte-sm-kata-rezaharli/internal/infrastructure/db"
 )
 
 type Repo struct {
-	DB *sql.DB
+	DB     *sql.DB
+	logger db.OpLogger
 }
 
 func NewRepo(db *sql.DB) *Repo {
@@ -64,6 +66,7 @@ func (r *Repo) countryAggregation(country string) (aggregation, bool, error) {
 
 	var agg aggregation
 	if err := row.Scan(&agg.count, &agg.min, &agg.max, &agg.sum); err != nil {
+		r.logger.Error("metrics", err)
 		return aggregation{}, false, fmt.Errorf("country metrics query: %w", err)
 	}
 	if agg.count == 0 || !agg.min.Valid || !agg.max.Valid || !agg.sum.Valid {
@@ -81,6 +84,7 @@ func (r *Repo) jobTitleAggregation(jobTitle string) (aggregation, bool, error) {
 
 	var agg aggregation
 	if err := row.Scan(&agg.count, &agg.min, &agg.max, &agg.sum); err != nil {
+		r.logger.Error("metrics", err)
 		return aggregation{}, false, fmt.Errorf("job title metrics query: %w", err)
 	}
 	if agg.count == 0 || !agg.min.Valid || !agg.max.Valid || !agg.sum.Valid {

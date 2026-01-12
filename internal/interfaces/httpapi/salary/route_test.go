@@ -9,7 +9,7 @@ import (
 )
 
 func TestSalaryCalculateRouteMissing(t *testing.T) {
-	mux := router.New(nil, nil, nil, nil, nil, nil, nil, nil)
+	mux := router.New(nil, nil, nil, nil, nil, nil, nil, nil, nil)
 
 	req := httptest.NewRequest(http.MethodPost, "/v1/employees/1/salary/calculate", nil)
 	rec := httptest.NewRecorder()

@@ -3,11 +3,13 @@ package salary
 import (
 	"database/sql"
 
+	"incubyte-sm-kata-rezaharli/internal/infrastructure/db"
 	"incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/salary"
 )
 
 type EmployeeRepo struct {
-	DB *sql.DB
+	DB     *sql.DB
+	logger db.OpLogger
 }
 
 func (r *EmployeeRepo) GetByID(id int) (salary.EmployeeInfo, bool, error) {
@@ -17,6 +19,7 @@ func (r *EmployeeRepo) GetByID(id int) (salary.EmployeeInfo, bool, error) {
 		if err == sql.ErrNoRows {
 			return salary.EmployeeInfo{}, false, nil
 		}
+		r.logger.Error("calc", err)
 		return salary.EmployeeInfo{}, false, err
 	}
 

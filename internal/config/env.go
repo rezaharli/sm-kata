@@ -2,6 +2,7 @@ package config
 
 import (
 	"bufio"
+	"fmt"
 	"os"
 	"strings"
 )
@@ -29,4 +30,17 @@ func LoadEnv(path string) error {
 	}
 
 	return scanner.Err()
+}
+
+func ValidateRequiredEnv(keys []string) error {
+	var missing []string
+	for _, key := range keys {
+		if strings.TrimSpace(os.Getenv(key)) == "" {
+			missing = append(missing, key)
+		}
+	}
+	if len(missing) == 0 {
+		return nil
+	}
+	return fmt.Errorf("missing required environment variables: %s", strings.Join(missing, ", "))
 }

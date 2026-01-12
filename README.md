@@ -48,6 +48,20 @@ go run ./cmd/server
 
 The server listens on `APP_PORT` (default 8080).
 
+### Docker Compose
+
+Build and run with Compose:
+
+```bash
+docker compose up --build
+```
+
+Stop the stack:
+
+```bash
+docker compose down
+```
+
 ## API Endpoints
 
 Base URL: `http://localhost:8080`
@@ -68,6 +82,211 @@ Base URL: `http://localhost:8080`
 
 - `GET /metrics/salary/country/{country}`
 - `GET /metrics/salary/job-title/{jobTitle}`
+
+### Health
+
+- `GET /healthz`
+
+## API Documentation
+
+All responses use JSend envelopes.
+
+### Create Employee
+
+Request:
+
+```json
+{
+  "full_name": "Reza Harli",
+  "job_title": "Engineer",
+  "country": "Indonesia",
+  "salary": 50000.25
+}
+```
+
+Response (201):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "employee": {
+      "id": 1,
+      "full_name": "Reza Harli",
+      "job_title": "Engineer",
+      "country": "Indonesia",
+      "salary": 50000.25
+    }
+  }
+}
+```
+
+### Get Employee
+
+
+### List Employees
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "employees": [
+      {
+        "id": 1,
+        "full_name": "Reza Harli",
+        "job_title": "Engineer",
+        "country": "Indonesia",
+        "salary": 50000.25
+      }
+    ]
+  }
+}
+```
+
+### Update Employee
+
+Request:
+
+```json
+{
+  "full_name": "Reza Harli Updated",
+  "job_title": "Senior Engineer",
+  "country": "Indonesia",
+  "salary": 60000.10
+}
+```
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "employee": {
+      "id": 1,
+      "full_name": "Reza Harli Updated",
+      "job_title": "Senior Engineer",
+      "country": "Indonesia",
+      "salary": 60000.1
+    }
+  }
+}
+```
+
+### Delete Employee
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": null
+}
+```
+
+### Salary Calculation
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "employee_id": 1,
+    "country": "India",
+    "gross_salary": 50000.25,
+    "deductions": {
+      "tds_rate": 10,
+      "tds_amount": 5000.02
+    },
+    "net_salary": 45000.23
+  }
+}
+```
+
+### Salary Metrics (Country)
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "country": "India",
+    "min_salary": 1000.0,
+    "max_salary": 2000.0,
+    "avg_salary": 1500.0
+  }
+}
+```
+
+### Salary Metrics (Job Title)
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "job_title": "Engineer",
+    "avg_salary": 1500.0
+  }
+}
+```
+
+### Health Check
+
+Response (200):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "status": "ok"
+  }
+}
+```
+
+### Error Envelopes
+
+Validation failure (400):
+
+```json
+{
+  "status": "fail",
+  "data": {
+    "code": "validation_error",
+    "message": "validation failed",
+    "fields": {
+      "salary": ["must be greater than 0"]
+    }
+  }
+}
+```
+
+Not found (404):
+
+```json
+{
+  "status": "fail",
+  "data": {
+    "code": "not_found",
+    "message": "employee not found"
+  }
+}
+```
+
+Internal error (500):
+
+```json
+{
+  "status": "error",
+  "message": "an internal server error occurred",
+  "code": "internal_error"
+}
+```
 
 ## Tests
 

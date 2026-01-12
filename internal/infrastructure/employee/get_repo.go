@@ -3,11 +3,13 @@ package employee
 import (
 	"database/sql"
 
+	"incubyte-sm-kata-rezaharli/internal/infrastructure/db"
 	httpEmployee "incubyte-sm-kata-rezaharli/internal/interfaces/httpapi/employee"
 )
 
 type GetRepo struct {
-	DB *sql.DB
+	DB     *sql.DB
+	logger db.OpLogger
 }
 
 func (r *GetRepo) GetByID(id int) (httpEmployee.EmployeeResponse, bool, error) {
@@ -21,6 +23,7 @@ func (r *GetRepo) GetByID(id int) (httpEmployee.EmployeeResponse, bool, error) {
 		if err == sql.ErrNoRows {
 			return httpEmployee.EmployeeResponse{}, false, nil
 		}
+		r.logger.Error("get", err)
 		return httpEmployee.EmployeeResponse{}, false, err
 	}
 
