@@ -27,7 +27,7 @@
 - [x] 1.2.8 GREEN: Propagate unexpected errors to 500 handler.
 - [x] 1.2.9 RED: Add failing handler test for success (multiple employees) verifying JSend success envelope and fields `country`, `min_salary`, `max_salary`, `avg_salary`.
 - [x] 1.2.10 GREEN: Wire handler to repository and build response payload.
-- [ ] 1.2.11 REFACTOR: Keep handler thin; reuse existing JSend helpers and shared error mapping utilities.
+- [x] 1.2.11 REFACTOR: Keep handler thin; reuse existing JSend helpers and shared error mapping utilities.
 
 ## 1.3 Query Handler: Job Title Metrics Endpoint
 - [ ] 1.3.1 RED: Add failing integration test that GET `/metrics/salary/job-title/{jobTitle}` route is registered.

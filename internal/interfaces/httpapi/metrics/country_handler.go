@@ -35,20 +35,9 @@ func NewCountryHandler(repo CountryRepo) *CountryHandler {
 }
 
 func (h *CountryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	country, err := url.PathUnescape(chi.URLParam(r, "country"))
+	country, err := parsePathValue(chi.URLParam(r, "country"), "country")
 	if err != nil {
 		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", map[string][]string{"country": {"is required"}})
-		return
-	}
-
-	country = strings.TrimSpace(country)
-	if country == "" {
-		_ = httpapi.WriteFail(w, http.StatusBadRequest, "validation_error", "validation failed", map[string][]string{"country": {"is required"}})
-		return
-	}
-
-	if h.repo == nil {
-		_ = httpapi.WriteError(w, http.StatusInternalServerError, "internal_error", "an internal server error occurred")
 		return
 	}
 
@@ -68,4 +57,16 @@ func (h *CountryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		"max_salary": float64(metrics.MaxSalary) / 100,
 		"avg_salary": float64(metrics.AvgSalary) / 100,
 	})
+}
+
+func parsePathValue(raw string, _ string) (string, error) {
+	value, err := url.PathUnescape(raw)
+	if err != nil {
+		return "", err
+	}
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return "", http.ErrMissingFile
+	}
+	return value, nil
 }
