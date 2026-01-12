@@ -14,6 +14,10 @@ type Handler struct {
 	pinger DBPinger
 }
 
+type statusResponse struct {
+	Status string `json:"status"`
+}
+
 func NewHandler(pinger DBPinger) *Handler {
 	return &Handler{pinger: pinger}
 }
@@ -21,10 +25,18 @@ func NewHandler(pinger DBPinger) *Handler {
 func (h *Handler) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
 	if h.pinger != nil {
 		if err := h.pinger.Ping(); err != nil {
-			_ = httpapi.WriteFail(w, http.StatusServiceUnavailable, "db_unavailable", "database ping failed", nil)
+			writeDBFail(w)
 			return
 		}
 	}
 
-	_ = httpapi.WriteSuccess(w, http.StatusOK, map[string]interface{}{"status": "ok"})
+	writeOK(w)
+}
+
+func writeOK(w http.ResponseWriter) {
+	_ = httpapi.WriteSuccess(w, http.StatusOK, statusResponse{Status: "ok"})
+}
+
+func writeDBFail(w http.ResponseWriter) {
+	_ = httpapi.WriteFail(w, http.StatusServiceUnavailable, "db_unavailable", "database ping failed", nil)
 }

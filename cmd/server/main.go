@@ -91,12 +91,13 @@ func main() {
 }
 
 func waitForShutdown(server *http.Server, timeout time.Duration) error {
-	stop := make(chan os.Signal, 1)
-	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
-	<-stop
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
 
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	<-ctx.Done()
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	return server.Shutdown(ctx)
+	return server.Shutdown(shutdownCtx)
 }

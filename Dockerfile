@@ -16,6 +16,9 @@ WORKDIR /app
 
 COPY --from=build /app/server /app/server
 
+RUN mkdir -p /data && chown -R app:app /data
+VOLUME ["/data"]
+
 USER app
 
 EXPOSE 8080

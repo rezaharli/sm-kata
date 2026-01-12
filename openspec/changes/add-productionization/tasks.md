@@ -22,8 +22,8 @@
 - [x] 2.13 Document how to run locally with compose
 
 ## 3. REFACTOR
-- [ ] 3.1 Extract shared health/status response helpers
-- [ ] 3.2 Simplify shutdown wiring and keep handler thin
-- [ ] 3.3 Centralize DB error logging to avoid duplication
-- [ ] 3.4 Keep images and compose file minimal and assessment-friendly
-- [ ] 3.5 Keep documentation examples minimal and consistent with JSend and validation rules
+- [x] 3.1 Extract shared health/status response helpers
+- [x] 3.2 Simplify shutdown wiring and keep handler thin
+- [x] 3.3 Centralize DB error logging to avoid duplication
+- [x] 3.4 Keep images and compose file minimal and assessment-friendly
+- [x] 3.5 Keep documentation examples minimal and consistent with JSend and validation rules
